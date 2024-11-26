@@ -32,9 +32,6 @@ function changeText() {
     }, 3000); // Duration text stays visible
 }
 
-// Start the effect
-changeText();
-
 function stars() {
     const count = 500;
     const scene = document.getElementById("text-container");
@@ -90,3 +87,23 @@ window.addEventListener(
     },
     false
 );
+
+document.addEventListener("DOMContentLoaded", () => {
+    const textContainer = document.getElementById("text-container");
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    changeText();
+                }
+            });
+        },
+        {
+            root: null,
+            threshold: 0.5,
+        }
+    );
+
+    observer.observe(textContainer);
+});
