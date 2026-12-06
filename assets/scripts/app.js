@@ -1,35 +1,35 @@
 const texts = [
-    "I find you in the pages of a book",
-    "In every nostalgic song I hear",
-    "A melody I long to share with you",
-    "A voice that feels so near.",
-    "When loneliness wraps its quiet embrace",
-    "And life’s weary shadows cloud my space",
-    "I know you’re out there, steady and true",
-    "Someday, our paths will meet anew",
+    "For years, I searched my soul mate.",
+    "In the pages of every book I read,",
+    "In the melody of nostalgic songs I heard,",
+    "I imagined my soul mate.",
+    "The day I saw you,",
+    "I knew, you were the one.",
+    "The missing piece of my life.",
+    "Such a charm, beautiful girl. ✨",
+    "So,.. I'm asking you.",
+    "I promise. I protect you,",
+    "I stand with you in every storm.",
+    "Will you be my princes? 💍",
 ];
 
 const textElement = document.getElementById("text");
 
 let currentIndex = 0;
-
 function changeText() {
-    // Set the current word
     textElement.textContent = texts[currentIndex];
-
-    // Fade in
     textElement.style.opacity = 1;
 
-    // Wait for fade-in to complete, then fade out after 2 seconds
     setTimeout(() => {
-        textElement.style.opacity = 0;
+        if (currentIndex < texts.length - 1) {
+            textElement.style.opacity = 0;
 
-        // After fade-out, change the word
-        setTimeout(() => {
-            currentIndex = (currentIndex + 1) % texts.length; // Cycle through words
-            changeText();
-        }, 1000); // Matches transition time for opacity
-    }, 3000); // Duration text stays visible
+            setTimeout(() => {
+                currentIndex++;
+                changeText();
+            }, 1000);
+        }
+    }, 3000);
 }
 
 function stars() {
@@ -59,8 +59,6 @@ function stars() {
     }
 }
 
-stars();
-
 window.addEventListener(
     "mousemove",
     function (e) {
@@ -88,14 +86,18 @@ window.addEventListener(
     false
 );
 
+let typing = false;
+
 document.addEventListener("DOMContentLoaded", () => {
     const textContainer = document.getElementById("text-container");
 
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
+                if (entry.isIntersecting && !typing) {
                     changeText();
+                    stars();
+                    typing = true;
                 }
             });
         },

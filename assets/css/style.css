@@ -96,7 +96,9 @@ body::before {
     top: 200px;
     display: inline-block;
     opacity: 0;
-    transition: opacity 1s ease-in-out; /* Smooth fade effect */
+    transition: opacity 1s ease-in-out;
+    padding-left: 30px;
+    padding-right: 30px;
 }
 
 i {
@@ -163,6 +165,7 @@ i {
         width: 100px;
         height: 150px;
         left: calc(50% - 50px);
+        top: 40%;
     }
     .banner .slider .item {
         transform: rotateY(
@@ -179,5 +182,15 @@ i {
     .moon {
         top: 40px;
         left: 40px;
+    }
+
+    @keyframes autorun {
+        from {
+            transform: perspective(1000px) rotateX(-16deg) rotateY(0deg);
+        }
+
+        to {
+            transform: perspective(1000px) rotateX(-16deg) rotateY(360deg);
+        }
     }
 }
